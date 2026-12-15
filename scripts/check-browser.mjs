@@ -93,7 +93,7 @@ try {
   await evaluate(`document.querySelector('[data-nav-toggle]').click(); document.querySelector('[data-nav-menu] a:last-child span').click()`);
   assert(await evaluate(`document.querySelector('[data-nav-toggle]').getAttribute('aria-expanded')==='false'`),'Clicking nested link content must close menu');
   await visit('/sortbound/delete-account/',390);
-  assert(await evaluate(`location.pathname==='/sortbound/delete-account/' && document.querySelector('h1')?.textContent==='Delete your account.'`), 'Exact public deletion path must render the intended page');
+  assert(await evaluate(`location.pathname==='/sortbound/delete-account/' && document.querySelector('h1')?.textContent==='Delete your Sortbound account.'`), 'Exact public deletion path must render the intended page');
   await evaluate(`window.requestHref=null;document.querySelector('#request-account-deletion').addEventListener('click',event=>{event.preventDefault();window.requestHref=event.currentTarget.getAttribute('href');});document.querySelector('#request-account-deletion').click()`);
   assert.equal(await evaluate('window.requestHref'), 'mailto:saaddigitalapps@gmail.com?subject=Sortbound%20Account%20Deletion%20Request', 'Email action must open a compose request, not submit deletion');
   assert(await evaluate(`document.querySelectorAll('form,input').length===0 && !document.querySelector('[role="status"]')`), 'Information page must not collect credentials or announce fake success');
